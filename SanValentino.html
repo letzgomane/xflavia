@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket per S.Valentino</title>
+
+<!-- Font Y2K futuristico -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #4B0000, #220000);
+        font-family: 'Orbitron', sans-serif;
+        color: #C0C0C0;
+        overflow: hidden;
+    }
+
+    /* Contenitore centrale */
+    #content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        z-index: 10;
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    /* Fade-in sequenziale */
+    .fade-in {
+        opacity: 0;
+        animation: fadeInUp 1s forwards;
+    }
+
+    .fade-in.delay-1 { animation-delay: 0.5s; }
+    .fade-in.delay-2 { animation-delay: 1.5s; }
+    .fade-in.delay-3 { animation-delay: 3s; }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 4em; /* titolo grande */
+        text-shadow: 0 0 15px #C0C0C0, 0 0 30px #FF6666;
+        animation: pulse 2s infinite, rainbowText 5s infinite linear;
+        margin: 0 0 20px 0;
+    }
+
+    p {
+        font-size: 1.3em; /* testo leggermente più piccolo */
+        margin: 20px 0;
+        line-height: 1.5em;
+    }
+
+    label {
+        font-size: 1.2em;
+        margin-top: 20px;
+    }
+
+    input, button {
+        padding: 12px 25px;
+        margin: 10px;
+        font-size: 1em;
+        border: 2px solid #C0C0C0;
+        background: #4B0000;
+        color: #C0C0C0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s all;
+        box-shadow: 0 0 10px #C0C0C0;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #FFFFFF;
+        box-shadow: 0 0 20px #FF6666;
+    }
+
+    button:hover {
+        background: #660000;
+        color: #FFCCCC;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #FF6666, 0 0 40px #FF99CC;
+    }
+
+    @keyframes pulse {
+        0%, 100% { text-shadow: 0 0 15px #C0C0C0, 0 0 30px #FF6666; }
+        50% { text-shadow: 0 0 25px #FF9999, 0 0 50px #FFCCCC; }
+    }
+
+    @keyframes rainbowText {
+        0% { color: #FF9999; }
+        25% { color: #FF66CC; }
+        50% { color: #FFCCCC; }
+        75% { color: #FF3399; }
+        100% { color: #FF9999; }
+    }
+
+    /* Cuori */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: fall linear forwards;
+        z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Popup personalizzato */
+    #popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #4B0000;
+        border: 2px solid #C0C0C0;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        color: #C0C0C0;
+        z-index: 100;
+        display: none;
+        box-shadow: 0 0 30px #FF6666, 0 0 60px #FF99CC;
+        max-width: 400px;
+    }
+
+    #popup button {
+        margin: 10px;
+        font-size: 1em;
+        border: 2px solid #C0C0C0;
+        border-radius: 12px;
+        cursor: pointer;
+        padding: 10px 20px;
+        transition: 0.3s all;
+        background: #4B0000;
+        color: #C0C0C0;
+        box-shadow: 0 0 10px #C0C0C0;
+    }
+
+    #popup button:hover {
+        background: #660000;
+        color: #FFCCCC;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #FF6666, 0 0 40px #FF99CC;
+    }
+
+</style>
+</head>
+<body>
+
+<div id="content">
+    <h1 class="fade-in delay-1">Sei pronta a vivere questo San Valentino insieme?</h1>
+    <p class="fade-in delay-2">
+        CRAZY...adesso ti stai chiedendo perché ti ho inviato quel link<br>
+        E giustamente che cosa cavolo ho creato, giusto?<br>
+        No, ecco, come immaginavo...<br>
+        Ma fortunatamente per te sei qui per scoprire qualcosa.<br>
+        La verità è solo una e puoi arrivare ad essa solo se riesci ad indovinare il codice.<br>
+        Vediamo se hai una buona memoria.
+    </p>
+
+<label for="codeInput" class="fade-in delay-3">
+    Quando ci siamo dati il nostro primo bacio?
+</label>
+<input type="text" id="codeInput" placeholder="ggmmaa" maxlength="6" class="fade-in delay-3">
+<button id="enterBtn" class="fade-in delay-3">Enter</button>
+
+
+<!-- Popup principale -->
+<div id="popup" style="display:none;">
+    <p>Mi dispiace no spoiler.<br>Ma adesso che sei qui, ti va veramente di passarlo insieme?</p>
+    <button id="yesBtn">Sì</button>
+    <button id="noBtn">No</button>
+</div>
+
+<script>
+const secretCode = "080324";
+const popup = document.getElementById('popup');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const enterBtn = document.getElementById('enterBtn');
+const codeInput = document.getElementById('codeInput');
+
+// FUNZIONE controllo codice
+function checkCode() {
+    if(codeInput.value === secretCode) {
+        popup.style.display = 'block';
+    } else {
+        alert("Codice sbagliato! 😬");
+    }
+}
+ // Popup sì/no e trick, cuori ecc. qui
+        // ...
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = '-50px';
+            const size = 10 + Math.random() * 20;
+            heart.style.width = heart.style.height = size + 'px';
+            heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 250);
+// Clic sul bottone Enter
+enterBtn.addEventListener('click', checkCode);
+
+// Enter sull’input funziona
+codeInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter') checkCode();
+});
+
+// SÌ sul popup principale
+yesBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+    showFinalPopup();
+});
+
+// NO sul popup principale
+noBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+    showTrickPopup();
+});
+
+// FUNZIONE popup finale romantico
+function showFinalPopup() {
+    const finalPopup = document.createElement('div');
+    finalPopup.id = 'finalPopup';
+    finalPopup.style = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #4B0000;
+        border: 2px solid #C0C0C0;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        color: #C0C0C0;
+        z-index: 100;
+        box-shadow: 0 0 30px #FF6666, 0 0 60px #FF99CC;
+    `;
+    finalPopup.innerHTML = `
+        <p>Che diva che sei, non vedo l'ora!<br>
+        Allora pronta alle 12:30 quel giorno<br>e digli ai tuoi che passi un giorno fuori fino alla sera :)</p>
+        <button id="finalCloseBtn">Ti amo <3</button>
+    `;
+    document.body.appendChild(finalPopup);
+    document.getElementById('finalCloseBtn').addEventListener('click', () => finalPopup.remove());
+}
+
+// FUNZIONE popup scherzo
+function showTrickPopup() {
+    const trickPopup = document.createElement('div');
+    trickPopup.id = 'trickPopup';
+    trickPopup.style = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #4B0000;
+        border: 2px solid #C0C0C0;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        color: #C0C0C0;
+        z-index: 100;
+        box-shadow: 0 0 30px #FF6666, 0 0 60px #FF99CC;
+    `;
+    trickPopup.innerHTML = `
+        <p>So bene che avresti schiacciato “No”, scema :/<br>
+        ma ti ho fatto un brutto scherzo 😏<br>
+        Per ritornare indietro devi premere per forza "Sì" qui sotto :)</p>
+        <button id="trickYesBtn">Sì</button>
+    `;
+    document.body.appendChild(trickPopup);
+
+    const trickYesBtn = document.getElementById('trickYesBtn');
+    
+    // Clic su SÌ → ricarica pagina
+    trickYesBtn.addEventListener('click', () => location.reload());
+
+    // Enter funziona anche qui
+    document.addEventListener('keydown', function enterReload(e) {
+        if(e.key === 'Enter') location.reload();
+    }, { once: true });
+}
+
+</script>
+</body>
+</html>
